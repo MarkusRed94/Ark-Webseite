@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ark Webseite</title>
+  <title>ArkoPI</title>
 
   <style>
+    :root {
+      --reiter-blau: rgba(20, 110, 220, 0.85);
+      --reiter-blau-hover: rgba(40, 150, 255, 0.95);
+      --seiten-blau: #0088ff;
+      --karte-dunkel: #1c1c1c;
+      --gruen: #4caf50;
+      --orange: #ff9800;
+      --rot: #c0392b;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -13,124 +23,466 @@
     }
 
     body {
-      background-color: #0088ff;
+      background-color: var(--seiten-blau);
       font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
       min-height: 100vh;
     }
 
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 40px;
-      background-color: rgba(0, 0, 0, 0.25);
+    .banner-wrapper {
+      position: relative;
+      width: 100%;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 3px solid #ffffff;
-    }
-
-    .site-title {
-      font-size: 28px;
-      font-weight: bold;
+    .banner {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .navigation {
+      position: absolute;
+      bottom: 4%;
+      right: 2%;
       display: flex;
-      gap: 15px;
+      gap: 12px;
     }
 
     .navigation a {
       color: #ffffff;
       text-decoration: none;
-      font-size: 18px;
+      font-size: clamp(14px, 1.5vw, 22px);
       font-weight: bold;
-      padding: 10px 20px;
-      border-radius: 8px;
-      background-color: rgba(0, 0, 0, 0.35);
-      transition: background-color 0.2s ease;
+      padding: 0.6em 1.4em;
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      background-color: var(--reiter-blau);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .navigation a:hover {
-      background-color: rgba(0, 0, 0, 0.55);
+      background-color: var(--reiter-blau-hover);
+      transform: translateY(-2px);
     }
 
-    .content {
-      padding: 60px 40px;
-      text-align: center;
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 50px 40px 60px 40px;
     }
 
-    .content h1 {
+    .main {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .welcome {
+      flex: 1;
+    }
+
+    .welcome h1 {
       font-size: 42px;
       margin-bottom: 20px;
     }
 
-    .content p {
+    .welcome p {
       font-size: 20px;
-      max-width: 800px;
-      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Server-Status-Karte */
+    .status-box {
+      flex: 1.2;
+      background-color: var(--karte-dunkel);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .status-kopf {
+      padding: 25px;
+    }
+
+    .status-kopf h2 {
+      font-size: 30px;
+      font-weight: normal;
+      margin-bottom: 22px;
+    }
+
+    .status-summe {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .status-info {
+      font-size: 15px;
       line-height: 1.6;
+      color: #dddddd;
+    }
+
+    .status-warnung {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ffb74d;
+    }
+
+    .map-liste {
+      border-top: 1px solid #333333;
+    }
+
+    .map-zeile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #2c2c2c;
+      background-color: #232323;
+    }
+
+    .map-punkt {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: var(--rot);
+    }
+
+    .map-zeile.online .map-punkt {
+      background-color: var(--gruen);
+    }
+
+    .map-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .map-name {
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .map-detail {
+      font-size: 15px;
+      color: #bbbbbb;
+      margin-top: 2px;
+    }
+
+    .map-zeile.offline .map-name,
+    .map-zeile.offline .map-detail {
+      color: #888888;
+    }
+
+    /* Spieler-Balken */
+    .balken {
+      height: 8px;
+      margin-top: 8px;
+      background-color: #3a3a3a;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .balken-fuellung {
+      height: 100%;
+      width: 0%;
+      background-color: var(--gruen);
+      border-radius: 4px;
+      transition: width 0.5s ease, background-color 0.3s ease;
+    }
+
+    .balken-fuellung.voll {
+      background-color: var(--orange);
+    }
+
+    .balken-fuellung.sehr-voll {
+      background-color: var(--rot);
+    }
+
+    /* Buttons rechts, untereinander */
+    .map-knoepfe {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+      width: 130px;
+    }
+
+    .knopf {
+      display: block;
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      color: #ffffff;
+      background-color: #2a6fd6;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .knopf:hover {
+      background-color: #3d88f5;
+    }
+
+    .knopf.beitreten {
+      background-color: #2e7d32;
+    }
+
+    .knopf.beitreten:hover {
+      background-color: #3fa244;
+    }
+
+    .knopf.gesperrt {
+      background-color: #444444;
+      color: #888888;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+      }
+
+      .status-box {
+        width: 100%;
+      }
     }
 
     @media (max-width: 700px) {
-      .header {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-      }
-
-      .header-left {
-        flex-direction: column;
-      }
-
       .navigation {
-        flex-wrap: wrap;
+        position: static;
         justify-content: center;
+        flex-wrap: wrap;
+        padding: 12px 10px;
+        background-color: rgba(20, 110, 220, 1);
       }
 
-      .content h1 {
+      .navigation a {
+        font-size: 16px;
+      }
+
+      .page {
+        padding: 30px 15px 40px 15px;
+      }
+
+      .welcome h1 {
         font-size: 30px;
       }
 
-      .content p {
+      .welcome p {
         font-size: 17px;
+      }
+
+      .map-zeile {
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .map-knoepfe {
+        width: 110px;
+      }
+
+      .knopf {
+        font-size: 13px;
+        padding: 7px 6px;
       }
     }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <div class="header-left">
-      <img src="Ark-Titelbild.png" alt="ArkoPI Logo" class="logo">
-      <div class="site-title">ArkoPI</div>
-    </div>
+  <div class="banner-wrapper">
+    <img src="Ark-Banner.png" alt="ArkoPI Banner" class="banner">
 
     <nav class="navigation">
       <a href="#server">Server</a>
       <a href="#events">Events</a>
       <a href="#support">Support</a>
     </nav>
-  </header>
+  </div>
 
-  <main class="content">
-    <h1>Willkommen auf der Seite zu ArkoPI</h1>
-    <p>
-      Diese Seite befindet sich noch im Aufbau und dient zur Information über
-      Serverstatus, Events, Anregungen und Support.
-    </p>
-  </main>
+  <div class="page">
+    <section class="main">
+
+      <div class="welcome">
+        <h1>Willkommen</h1>
+        <p>
+          Willkommen auf der Seite zu ArkoPI. Diese Seite befindet sich noch im
+          Aufbau und dient zur Information über Serverstatus, Events,
+          Anregungen und Support.
+        </p>
+      </div>
+
+      <div class="status-box" id="server">
+        <div class="status-kopf">
+          <h2>ARK Cluster</h2>
+          <div class="status-summe" id="status-summe">Lade Status ...</div>
+          <div class="status-info" id="status-info"></div>
+          <div class="status-warnung" id="status-warnung"></div>
+        </div>
+        <div class="map-liste" id="map-liste"></div>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+    const STATUS_URL = "status.json";
+    const AKTUALISIERUNG_MS = 30000;
+    const VERALTET_NACH_SEKUNDEN = 180;
+
+    function kopieren(text, knopf) {
+      const alt = knopf.textContent;
+      const fertig = function () {
+        knopf.textContent = "✔ Kopiert";
+        setTimeout(function () { knopf.textContent = alt; }, 1500);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(fertig);
+      } else {
+        const feld = document.createElement("textarea");
+        feld.value = text;
+        document.body.appendChild(feld);
+        feld.select();
+        document.execCommand("copy");
+        document.body.removeChild(feld);
+        fertig();
+      }
+    }
+
+    function zeichne(daten) {
+      const liste = document.getElementById("map-liste");
+      liste.innerHTML = "";
+
+      let onlineAnzahl = 0;
+      let spielerGesamt = 0;
+      let spielerBekannt = false;
+
+      daten.maps.forEach(function (m) {
+        const hatSpieler = m.spieler !== null && m.spieler !== undefined;
+
+        if (m.online) {
+          onlineAnzahl++;
+          if (hatSpieler) {
+            spielerGesamt += m.spieler;
+            spielerBekannt = true;
+          }
+        }
+
+        const zeile = document.createElement("div");
+        zeile.className = "map-zeile " + (m.online ? "online" : "offline");
+
+        const punkt = document.createElement("span");
+        punkt.className = "map-punkt";
+
+        const text = document.createElement("div");
+        text.className = "map-text";
+
+        const name = document.createElement("div");
+        name.className = "map-name";
+        name.textContent = m.name;
+
+        const detail = document.createElement("div");
+        detail.className = "map-detail";
+        if (!m.online) {
+          detail.textContent = "offline";
+        } else if (hatSpieler) {
+          detail.textContent = m.spieler + "/" + m.max;
+        } else {
+          detail.textContent = "online";
+        }
+
+        text.appendChild(name);
+        text.appendChild(detail);
+
+        if (m.online && hatSpieler) {
+          const prozent = Math.min(100, Math.round((m.spieler / m.max) * 100));
+          const balken = document.createElement("div");
+          balken.className = "balken";
+          const fuellung = document.createElement("div");
+          fuellung.className = "balken-fuellung";
+          if (prozent >= 90) {
+            fuellung.classList.add("sehr-voll");
+          } else if (prozent >= 70) {
+            fuellung.classList.add("voll");
+          }
+          fuellung.style.width = prozent + "%";
+          balken.appendChild(fuellung);
+          text.appendChild(balken);
+        }
+
+        const knoepfe = document.createElement("div");
+        knoepfe.className = "map-knoepfe";
+
+        const startKnopf = document.createElement("button");
+        startKnopf.type = "button";
+        startKnopf.className = "knopf";
+        startKnopf.textContent = "📋 Start";
+        startKnopf.title = "Kopiert: " + m.startbefehl;
+        startKnopf.addEventListener("click", function () {
+          kopieren(m.startbefehl, startKnopf);
+        });
+
+        const beitretenKnopf = document.createElement("a");
+        beitretenKnopf.className = "knopf beitreten" + (m.online ? "" : " gesperrt");
+        beitretenKnopf.textContent = "🎮 Beitreten";
+        beitretenKnopf.href = "steam://connect/" + daten.ip + ":" + m.port;
+        beitretenKnopf.title = "Direkt über Steam beitreten";
+
+        knoepfe.appendChild(startKnopf);
+        knoepfe.appendChild(beitretenKnopf);
+
+        zeile.appendChild(punkt);
+        zeile.appendChild(text);
+        zeile.appendChild(knoepfe);
+        liste.appendChild(zeile);
+      });
+
+      document.getElementById("status-summe").textContent =
+        onlineAnzahl + " von " + daten.maps.length + " Maps online";
+
+      const zeit = new Date(daten.aktualisiert * 1000).toLocaleTimeString("de-DE", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const spielerText = spielerBekannt ? spielerGesamt + " Spieler gesamt · " : "";
+      document.getElementById("status-info").innerHTML =
+        "👥 " + spielerText + "🕐 " + zeit + " Uhr<br>" +
+        "Start kopiert den Server-Startbefehl · Beitreten öffnet Steam";
+
+      const alter = Math.floor(Date.now() / 1000) - daten.aktualisiert;
+      document.getElementById("status-warnung").textContent =
+        alter > VERALTET_NACH_SEKUNDEN
+          ? "Hinweis: Die Statusdaten sind veraltet."
+          : "";
+    }
+
+    function zeigeFehler() {
+      document.getElementById("status-summe").textContent = "Status nicht verfügbar";
+      document.getElementById("status-info").textContent = "";
+    }
+
+    function laden() {
+      fetch(STATUS_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (antwort) {
+          if (!antwort.ok) { throw new Error("HTTP " + antwort.status); }
+          return antwort.json();
+        })
+        .then(zeichne)
+        .catch(zeigeFehler);
+    }
+
+    laden();
+    setInterval(laden, AKTUALISIERUNG_MS);
+  </script>
 
 </body>
 </html>
