@@ -1,0 +1,102 @@
+{
+  "ip": "37.120.167.38",
+  "aktualisiert": 1795820571,
+  "maps": [
+    {
+      "name": "The Island",
+      "port": 27015,
+      "online": true,
+      "spieler": 1,
+      "max": 70,
+      "startbefehl": "!request-ark The Island"
+    },
+    {
+      "name": "Scorched Earth",
+      "port": 27016,
+      "online": true,
+      "spieler": 0,
+      "max": 70,
+      "startbefehl": "!request-ark ScorchedEarth"
+    },
+    {
+      "name": "The Center",
+      "port": 27017,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark The Center"
+    },
+    {
+      "name": "Ragnarok",
+      "port": 27018,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Ragnarok"
+    },
+    {
+      "name": "Extinction",
+      "port": 27019,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Extinction"
+    },
+    {
+      "name": "Valguero",
+      "port": 27020,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Valguero"
+    },
+    {
+      "name": "Genesis: Part 1",
+      "port": 27021,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Genesis: Part 1"
+    },
+    {
+      "name": "Crystal Isles",
+      "port": 27022,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Crystal Isles"
+    },
+    {
+      "name": "Genesis: Part 2",
+      "port": 27023,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Genesis: Part 2"
+    },
+    {
+      "name": "Lost Island",
+      "port": 27024,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Lost Island"
+    },
+    {
+      "name": "Fjordur",
+      "port": 27025,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Fjordur"
+    },
+    {
+      "name": "Aberration",
+      "port": 27026,
+      "online": false,
+      "spieler": null,
+      "max": 70,
+      "startbefehl": "!request-ark Aberration"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 IP = "37.120.167.38"
 APPID = 346110
 MAX_SPIELER_STANDARD = 70
-OUT = os.path.expanduser("~/websiten/meine-webseite/status.json")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
 
 # (Anzeigename, Query-Port, Name im Start-Befehl)
 # Befehl wird zu: !request-ark <Name im Start-Befehl>
