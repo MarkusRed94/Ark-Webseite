@@ -7,10 +7,12 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+
 IP = "37.120.167.38"
 APPID = 346110
 MAX_SPIELER_STANDARD = 70
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
+
 
 # (Anzeigename, Query-Port, Name im Start-Befehl)
 # Befehl wird zu: !request-ark <Name im Start-Befehl>
@@ -30,6 +32,7 @@ MAPS = [
 ]
 
 
+
 def steam_ports():
     url = (
         "https://api.steampowered.com/ISteamApps/GetServersAtAddress/v0001"
@@ -45,6 +48,7 @@ def steam_ports():
         if server.get("appid") == APPID:
             ports.add(int(server["addr"].rsplit(":", 1)[1]))
     return ports
+
 
 
 def a2s_info(ip, port, timeout=3):
@@ -72,13 +76,49 @@ def a2s_info(ip, port, timeout=3):
         sock.close()
 
 
+
+def schreibe_status(ergebnis):
+    ordner = os.path.dirname(OUT)
+    fd, temp_pfad = tempfile.mkstemp(dir=ordner, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as datei:
+            json.dump(ergebnis, datei, ensure_ascii=False, indent=2)
+        try:
+            os.chmod(temp_pfad, 0o644)
+        except OSError:
+            pass
+
+        # Windows: os.replace scheitert, wenn status.json gerade geoeffnet ist
+        for _ in range(10):
+            try:
+                os.replace(temp_pfad, OUT)
+                return
+            except PermissionError:
+                time.sleep(0.2)
+
+        # Fallback: direkt in die Datei schreiben
+        with open(OUT, "w", encoding="utf-8") as datei:
+            json.dump(ergebnis, datei, ensure_ascii=False, indent=2)
+    except OSError as fehler:
+        print("Status konnte nicht geschrieben werden:", fehler)
+    finally:
+        if os.path.exists(temp_pfad):
+            try:
+                os.remove(temp_pfad)
+            except OSError:
+                pass
+
+
+
 def main():
     steam = steam_ports()
+
 
     with ThreadPoolExecutor(max_workers=len(MAPS)) as pool:
         a2s_ergebnisse = list(
             pool.map(lambda m: a2s_info(IP, m[1]), MAPS)
         )
+
 
     maps = []
     for (name, port, befehlsname), a2s in zip(MAPS, a2s_ergebnisse):
@@ -86,11 +126,13 @@ def main():
         maximum = MAX_SPIELER_STANDARD
         online = port in steam
 
+
         if a2s is not None:
             online = True
             spieler = a2s[0]
             if a2s[1] > 0:
                 maximum = a2s[1]
+
 
         maps.append(
             {
@@ -103,18 +145,15 @@ def main():
             }
         )
 
+
     ergebnis = {
         "ip": IP,
         "aktualisiert": int(time.time()),
         "maps": maps,
     }
 
-    ordner = os.path.dirname(OUT)
-    fd, temp_pfad = tempfile.mkstemp(dir=ordner, suffix=".tmp")
-    with os.fdopen(fd, "w") as datei:
-        json.dump(ergebnis, datei, ensure_ascii=False, indent=2)
-    os.chmod(temp_pfad, 0o644)
-    os.replace(temp_pfad, OUT)
+    schreibe_status(ergebnis)
+
 
 
 if __name__ == "__main__":
