@@ -31,12 +31,7 @@
           Willkommen auf der Seite zu ArkoPI.<br>
           Diese Seite befindet sich noch im
           Aufbau und dient zur Information über Serverstatus, Events,
-          Anregungen und Support.<br>
-          <br>
-          Komm auch gerne auf unseren Discord-Server, um dich mit anderen Spielern auszutauschen.<br>
-          Wir Quatschen auch gerne über andere themane als ARK.<br>
-          Du Programierst?,Baust eigene PC´s? oder bist anders Technisch Avisiert?<br>
-          Dann bist du bei uns Genau rischtig, wir freuen uns über jeden der sich mit uns Austauschen möchte.<br>
+          Anregungen und Support.
         </p>
 
 
@@ -80,6 +75,7 @@
     const AKTUALISIERUNG_MS = 10000;
     const VERALTET_NACH_SEKUNDEN = 180;
     const STUFE = 10;
+    const ARK_APP_ID = "346110";
 
     // Hier nur den Code deiner Einladung eintragen (der Teil nach discord.gg/)
     const DISCORD_CODE = "DEINCODE";
@@ -210,8 +206,8 @@
         const beitretenKnopf = document.createElement("a");
         beitretenKnopf.className = "knopf beitreten" + (m.online ? "" : " gesperrt");
         beitretenKnopf.textContent = "🎮 Beitreten";
-        beitretenKnopf.href = "steam://connect/" + daten.ip + ":" + m.port;
-        beitretenKnopf.title = "Direkt über Steam beitreten";
+        beitretenKnopf.href = "steam://run/" + ARK_APP_ID + "//+connect " + daten.ip + ":" + m.port;
+        beitretenKnopf.title = "Startet ARK und verbindet direkt mit dem Server";
 
 
         knoepfe.appendChild(startKnopf);
@@ -239,7 +235,7 @@
       const spielerText = spielerBekannt ? spielerGesamt + " Spieler gesamt · " : "";
       document.getElementById("status-info").innerHTML =
         "👥 " + spielerText + "🕐 " + zeit + " Uhr<br>" +
-        "Start kopiert den Server-Startbefehl · Beitreten öffnet Steam";
+        "Start kopiert den Server-Startbefehl · Beitreten startet ARK";
 
 
       const alter = Math.floor(Date.now() / 1000) - daten.aktualisiert;
