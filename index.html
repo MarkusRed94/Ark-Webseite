@@ -145,7 +145,13 @@
       let spielerBekannt = false;
 
 
-      daten.maps.forEach(function (m) {
+      // Online-Maps nach oben, Offline darunter, Reihenfolge innerhalb bleibt gleich
+      const sortiert = daten.maps.slice().sort(function (a, b) {
+        return (b.online ? 1 : 0) - (a.online ? 1 : 0);
+      });
+
+
+      sortiert.forEach(function (m) {
         const hatSpieler = m.spieler !== null && m.spieler !== undefined;
 
 

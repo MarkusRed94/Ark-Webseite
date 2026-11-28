@@ -1,6 +1,6 @@
 {
   "ip": "37.120.167.38",
-  "aktualisiert": 1795861750,
+  "aktualisiert": 1795863979,
   "maps": [
     {
       "name": "The Island",
@@ -45,8 +45,8 @@
     {
       "name": "Valguero",
       "port": 27020,
-      "online": true,
-      "spieler": 0,
+      "online": false,
+      "spieler": null,
       "max": 70,
       "startbefehl": "!request-ark Valguero"
     },
@@ -68,9 +68,9 @@
     },
     {
       "name": "Genesis: Part 2",
-      "port": 27023,
-      "online": false,
-      "spieler": null,
+      "port": 27020,
+      "online": true,
+      "spieler": 0,
       "max": 70,
       "startbefehl": "!request-ark Gen2"
     },
