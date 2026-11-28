@@ -12,6 +12,12 @@
 }
 
 
+/* Scrollbalken immer anzeigen, damit der Banner auf jeder Seite gleich groß ist */
+html {
+  overflow-y: scroll;
+}
+
+
 * {
   margin: 0;
   padding: 0;

@@ -1,12 +1,12 @@
 {
   "ip": "37.120.167.38",
-  "aktualisiert": 1795859645,
+  "aktualisiert": 1795860282,
   "maps": [
     {
       "name": "The Island",
       "port": 27015,
       "online": true,
-      "spieler": 0,
+      "spieler": 1,
       "max": 70,
       "startbefehl": "!request-ark The Island"
     },
