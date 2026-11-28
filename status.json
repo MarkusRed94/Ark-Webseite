@@ -1,6 +1,6 @@
 {
   "ip": "37.120.167.38",
-  "aktualisiert": 1795860836,
+  "aktualisiert": 1795861640,
   "maps": [
     {
       "name": "The Island",
@@ -45,8 +45,8 @@
     {
       "name": "Valguero",
       "port": 27020,
-      "online": false,
-      "spieler": null,
+      "online": true,
+      "spieler": 0,
       "max": 70,
       "startbefehl": "!request-ark Valguero"
     },
@@ -56,7 +56,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Genesis: Part 1"
+      "startbefehl": "!request-ark Gen1"
     },
     {
       "name": "Crystal Isles",
@@ -72,7 +72,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Genesis: Part 2"
+      "startbefehl": "!request-ark Gen2"
     },
     {
       "name": "Lost Island",
