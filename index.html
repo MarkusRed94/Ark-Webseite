@@ -8,31 +8,61 @@
 </head>
 <body>
 
+
   <div class="banner-wrapper">
     <img src="Ark-Banner.png" alt="ArkoPI Banner" class="banner">
 
+
     <nav class="navigation">
-      <a href="index.html#server" class="aktiv">Server</a>
+      <a href="index.html" class="aktiv">Server</a>
       <a href="events.html">Events</a>
       <a href="support.html">Support</a>
     </nav>
   </div>
 
+
   <div class="page">
     <section class="main">
+
 
       <div class="welcome">
         <h1>Willkommen</h1>
         <p>
-          Willkommen auf der Seite zu ArkoPI. Diese Seite befindet sich noch im
+          Willkommen auf der Seite zu ArkoPI.<br>
+          Diese Seite befindet sich noch im
           Aufbau und dient zur Information über Serverstatus, Events,
-          Anregungen und Support.
+          Anregungen und Support.<br>
+          <br>
+          Komm auch gerne auf unseren Discord-Server, um dich mit anderen Spielern auszutauschen.<br>
+          Wir Quatschen auch gerne über andere themane als ARK.<br>
+          Du Programierst?,Baust eigene PC´s? oder bist anders Technisch Avisiert?<br>
+          Dann bist du bei uns Genau rischtig, wir freuen uns über jeden der sich mit uns Austauschen möchte.<br>
         </p>
+
+
+        <p>
+          Wir freuen uns über Feedback und Anregungen.<br>
+          Bitte kontaktiert uns über die Support-Seite, wenn ihr Fragen oder Vorschläge habt.
+        </p>
+
+
+        <div class="discord-karte">
+          <div class="discord-icon" id="discord-icon">🎮</div>
+          <div class="discord-name" id="discord-name">Discord</div>
+          <div class="discord-zahlen" id="discord-zahlen" hidden>
+            <span class="discord-punkt online"></span>
+            <span><span id="discord-online">0</span> online</span>
+            <span class="discord-punkt mitglieder"></span>
+            <span><span id="discord-mitglieder">0</span> Mitglieder</span>
+          </div>
+          <a class="discord-knopf" id="discord-knopf" href="#" target="_blank" rel="noopener noreferrer">Discord beitreten</a>
+        </div>
       </div>
+
 
       <div class="status-box" id="server">
         <div class="status-kopf">
-          <h2>ARK Cluster</h2>
+          <h2>ARK Serverstatus</h2>
           <div class="status-summe" id="status-summe">Lade Status ...</div>
           <div class="status-info" id="status-info"></div>
           <div class="status-warnung" id="status-warnung"></div>
@@ -40,13 +70,21 @@
         <div class="map-liste" id="map-liste"></div>
       </div>
 
+
     </section>
   </div>
 
+
   <script>
     const STATUS_URL = "status.json";
-    const AKTUALISIERUNG_MS = 30000;
+    const AKTUALISIERUNG_MS = 10000;
     const VERALTET_NACH_SEKUNDEN = 180;
+    const STUFE = 10;
+
+    // Hier nur den Code deiner Einladung eintragen (der Teil nach discord.gg/)
+    const DISCORD_CODE = "DEINCODE";
+    const DISCORD_AKTUALISIERUNG_MS = 300000;
+
 
     function kopieren(text, knopf) {
       const alt = knopf.textContent;
@@ -54,6 +92,7 @@
         knopf.textContent = "✔ Kopiert";
         setTimeout(function () { knopf.textContent = alt; }, 1500);
       };
+
 
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(fertig);
@@ -68,16 +107,45 @@
       }
     }
 
+
+    function baueBalken(spieler, max) {
+      const prozent = Math.min(100, Math.round((spieler / max) * 100));
+      const stufe = Math.min(max, Math.max(STUFE, Math.ceil(spieler / STUFE) * STUFE));
+
+
+      const balken = document.createElement("div");
+      balken.className = "balken";
+      if (prozent >= 90) {
+        balken.classList.add("sehr-voll");
+      } else if (prozent >= 70) {
+        balken.classList.add("voll");
+      }
+
+
+      for (let i = 0; i < stufe; i++) {
+        const segment = document.createElement("div");
+        segment.className = "segment" + (i < spieler ? " an" : "");
+        balken.appendChild(segment);
+      }
+      return balken;
+    }
+
+
     function zeichne(daten) {
       const liste = document.getElementById("map-liste");
-      liste.innerHTML = "";
+      const fragment = document.createDocumentFragment();
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
+
 
       let onlineAnzahl = 0;
       let spielerGesamt = 0;
       let spielerBekannt = false;
 
+
       daten.maps.forEach(function (m) {
         const hatSpieler = m.spieler !== null && m.spieler !== undefined;
+
 
         if (m.online) {
           onlineAnzahl++;
@@ -87,18 +155,23 @@
           }
         }
 
+
         const zeile = document.createElement("div");
         zeile.className = "map-zeile " + (m.online ? "online" : "offline");
+
 
         const punkt = document.createElement("span");
         punkt.className = "map-punkt";
 
+
         const text = document.createElement("div");
         text.className = "map-text";
+
 
         const name = document.createElement("div");
         name.className = "map-name";
         name.textContent = m.name;
+
 
         const detail = document.createElement("div");
         detail.className = "map-detail";
@@ -110,27 +183,19 @@
           detail.textContent = "online";
         }
 
+
         text.appendChild(name);
         text.appendChild(detail);
 
+
         if (m.online && hatSpieler) {
-          const prozent = Math.min(100, Math.round((m.spieler / m.max) * 100));
-          const balken = document.createElement("div");
-          balken.className = "balken";
-          const fuellung = document.createElement("div");
-          fuellung.className = "balken-fuellung";
-          if (prozent >= 90) {
-            fuellung.classList.add("sehr-voll");
-          } else if (prozent >= 70) {
-            fuellung.classList.add("voll");
-          }
-          fuellung.style.width = prozent + "%";
-          balken.appendChild(fuellung);
-          text.appendChild(balken);
+          text.appendChild(baueBalken(m.spieler, m.max));
         }
+
 
         const knoepfe = document.createElement("div");
         knoepfe.className = "map-knoepfe";
+
 
         const startKnopf = document.createElement("button");
         startKnopf.type = "button";
@@ -141,23 +206,31 @@
           kopieren(m.startbefehl, startKnopf);
         });
 
+
         const beitretenKnopf = document.createElement("a");
         beitretenKnopf.className = "knopf beitreten" + (m.online ? "" : " gesperrt");
         beitretenKnopf.textContent = "🎮 Beitreten";
         beitretenKnopf.href = "steam://connect/" + daten.ip + ":" + m.port;
         beitretenKnopf.title = "Direkt über Steam beitreten";
 
+
         knoepfe.appendChild(startKnopf);
         knoepfe.appendChild(beitretenKnopf);
+
 
         zeile.appendChild(punkt);
         zeile.appendChild(text);
         zeile.appendChild(knoepfe);
-        liste.appendChild(zeile);
+        fragment.appendChild(zeile);
       });
+
+
+      liste.replaceChildren(fragment);
+
 
       document.getElementById("status-summe").textContent =
         onlineAnzahl + " von " + daten.maps.length + " Maps online";
+
 
       const zeit = new Date(daten.aktualisiert * 1000).toLocaleTimeString("de-DE", {
         hour: "2-digit",
@@ -168,17 +241,23 @@
         "👥 " + spielerText + "🕐 " + zeit + " Uhr<br>" +
         "Start kopiert den Server-Startbefehl · Beitreten öffnet Steam";
 
+
       const alter = Math.floor(Date.now() / 1000) - daten.aktualisiert;
       document.getElementById("status-warnung").textContent =
         alter > VERALTET_NACH_SEKUNDEN
           ? "Hinweis: Die Statusdaten sind veraltet."
           : "";
+
+
+      window.scrollTo(scrollX, scrollY);
     }
+
 
     function zeigeFehler() {
       document.getElementById("status-summe").textContent = "Status nicht verfügbar";
       document.getElementById("status-info").textContent = "";
     }
+
 
     function laden() {
       fetch(STATUS_URL + "?t=" + Date.now(), { cache: "no-store" })
@@ -190,9 +269,50 @@
         .catch(zeigeFehler);
     }
 
+
+    function ladeDiscord() {
+      fetch("https://discord.com/api/v10/invites/" + DISCORD_CODE + "?with_counts=true")
+        .then(function (antwort) {
+          if (!antwort.ok) { throw new Error("HTTP " + antwort.status); }
+          return antwort.json();
+        })
+        .then(function (daten) {
+          if (daten.guild && daten.guild.name) {
+            document.getElementById("discord-name").textContent = daten.guild.name;
+          }
+
+          if (daten.guild && daten.guild.id && daten.guild.icon) {
+            const bild = document.createElement("img");
+            bild.alt = "";
+            bild.src = "https://cdn.discordapp.com/icons/" + daten.guild.id + "/" + daten.guild.icon + ".png?size=128";
+            document.getElementById("discord-icon").replaceChildren(bild);
+          }
+
+          if (typeof daten.approximate_presence_count === "number" &&
+              typeof daten.approximate_member_count === "number") {
+            document.getElementById("discord-online").textContent =
+              daten.approximate_presence_count.toLocaleString("de-DE");
+            document.getElementById("discord-mitglieder").textContent =
+              daten.approximate_member_count.toLocaleString("de-DE");
+            document.getElementById("discord-zahlen").hidden = false;
+          }
+        })
+        .catch(function () {
+          // Bei einem Fehler bleibt die Box mit Button sichtbar, nur ohne Zahlen
+        });
+    }
+
+
+    document.getElementById("discord-knopf").href = "https://discord.gg/" + DISCORD_CODE;
+
+
     laden();
     setInterval(laden, AKTUALISIERUNG_MS);
+
+    ladeDiscord();
+    setInterval(ladeDiscord, DISCORD_AKTUALISIERUNG_MS);
   </script>
+
 
 </body>
 </html>

@@ -1,10 +1,32 @@
-﻿{
+{
   "version": "2.0.0",
   "tasks": [
     {
       "label": "ARK Status Update",
       "type": "shell",
       "command": "while ($true) { python status.py; Start-Sleep -Seconds 10 }",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoProfile", "-Command"]
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated",
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    },
+    {
+      "label": "ARK Webserver",
+      "type": "shell",
+      "command": "python -m http.server 8000",
       "options": {
         "cwd": "${workspaceFolder}",
         "shell": {

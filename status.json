@@ -1,6 +1,6 @@
 {
   "ip": "37.120.167.38",
-  "aktualisiert": 1795824313,
+  "aktualisiert": 1795859287,
   "maps": [
     {
       "name": "The Island",
@@ -13,8 +13,8 @@
     {
       "name": "Scorched Earth",
       "port": 27016,
-      "online": true,
-      "spieler": 0,
+      "online": false,
+      "spieler": null,
       "max": 70,
       "startbefehl": "!request-ark ScorchedEarth"
     },
