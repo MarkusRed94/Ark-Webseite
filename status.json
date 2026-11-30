@@ -1,6 +1,6 @@
 {
   "ip": "37.120.167.38",
-  "aktualisiert": 1795868636,
+  "aktualisiert": 1796078616,
   "maps": [
     {
       "name": "The Island",
@@ -52,9 +52,9 @@
     },
     {
       "name": "Genesis: Part 1",
-      "port": 27021,
-      "online": false,
-      "spieler": null,
+      "port": 27019,
+      "online": true,
+      "spieler": 0,
       "max": 70,
       "startbefehl": "!request-ark Gen1"
     },
@@ -68,9 +68,9 @@
     },
     {
       "name": "Genesis: Part 2",
-      "port": 27020,
-      "online": true,
-      "spieler": 0,
+      "port": 27023,
+      "online": false,
+      "spieler": null,
       "max": 70,
       "startbefehl": "!request-ark Gen2"
     },
