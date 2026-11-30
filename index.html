@@ -4,25 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ArkoPI</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
 
+
   <div class="banner-wrapper">
-    <img src="Ark_Banner.webp" alt="ArkoPI Banner" class="banner">
+    <img src="/Ark_Banner.webp" alt="ArkoPI Banner" class="banner">
+
 
 
     <nav class="navigation">
-      <a href="index.html" class="aktiv">Server</a>
-      <a href="events.html">Events</a>
-      <a href="support.html">Support</a>
+      <a href="/" class="aktiv">Server</a>
+      <a href="/events/">Events</a>
+      <a href="/support/">Support</a>
     </nav>
   </div>
 
 
+
   <div class="page">
     <section class="main">
+
 
 
       <div class="welcome">
@@ -35,16 +39,19 @@
         </p>
 
 
+
         <p>
           Wir freuen uns über Feedback und Anregungen.<br>
           Bitte kontaktiert uns über die Support-Seite, wenn ihr Fragen oder Vorschläge habt.
         </p>
 
+
         <p>
-          Wir Quatschen auch gerne über Andere Themen auf unserem Discord-Server.<br>
-          due Progammierst, Baust selbst PC´s oder bist anders technisch Avisiert?<br>
-          dann komm auf unseren Discord-Server und tausche dich mit uns aus.
+          Wir quatschen auch gerne über andere Themen auf unserem Discord-Server.<br>
+          Du programmierst, baust selbst PCs oder bist anderweitig technisch versiert?<br>
+          Dann komm auf unseren Discord-Server und tausche dich mit uns aus.
         </p>
+
 
 
         <div class="discord-karte">
@@ -61,6 +68,7 @@
       </div>
 
 
+
       <div class="status-box" id="server">
         <div class="status-kopf">
           <h2>ARK Serverstatus</h2>
@@ -72,28 +80,22 @@
       </div>
 
 
+
     </section>
   </div>
 
-
-  <footer class="seiten-fusszeile">
-    <p>
-      Verantwortlich für diese Webseite:
-      <a href="https://github.com/MarkusRed94/Ark-Webseite" target="_blank" rel="noopener noreferrer">MarkusRed94</a>
-    </p>
-  </footer>
-
-
   <script>
-    const STATUS_URL = "status.json";
+    const STATUS_URL = "/status.json";
     const AKTUALISIERUNG_MS = 10000;
     const VERALTET_NACH_SEKUNDEN = 180;
     const STUFE = 10;
     const ARK_APP_ID = "346110";
 
+
     // Hier nur den Code deiner Einladung eintragen (der Teil nach discord.gg/)
     const DISCORD_CODE = "DEINCODE";
     const DISCORD_AKTUALISIERUNG_MS = 300000;
+
 
 
     function kopieren(text, knopf) {
@@ -102,6 +104,7 @@
         knopf.textContent = "✔ Kopiert";
         setTimeout(function () { knopf.textContent = alt; }, 1500);
       };
+
 
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -118,9 +121,11 @@
     }
 
 
+
     function baueBalken(spieler, max) {
       const prozent = Math.min(100, Math.round((spieler / max) * 100));
       const stufe = Math.min(max, Math.max(STUFE, Math.ceil(spieler / STUFE) * STUFE));
+
 
 
       const balken = document.createElement("div");
@@ -132,6 +137,7 @@
       }
 
 
+
       for (let i = 0; i < stufe; i++) {
         const segment = document.createElement("div");
         segment.className = "segment" + (i < spieler ? " an" : "");
@@ -141,6 +147,7 @@
     }
 
 
+
     function zeichne(daten) {
       const liste = document.getElementById("map-liste");
       const fragment = document.createDocumentFragment();
@@ -148,9 +155,11 @@
       const scrollY = window.scrollY;
 
 
+
       let onlineAnzahl = 0;
       let spielerGesamt = 0;
       let spielerBekannt = false;
+
 
 
       // Online-Maps nach oben, Offline darunter, Reihenfolge innerhalb bleibt gleich
@@ -159,8 +168,10 @@
       });
 
 
+
       sortiert.forEach(function (m) {
         const hatSpieler = m.spieler !== null && m.spieler !== undefined;
+
 
 
         if (m.online) {
@@ -172,21 +183,26 @@
         }
 
 
+
         const zeile = document.createElement("div");
         zeile.className = "map-zeile " + (m.online ? "online" : "offline");
+
 
 
         const punkt = document.createElement("span");
         punkt.className = "map-punkt";
 
 
+
         const text = document.createElement("div");
         text.className = "map-text";
+
 
 
         const name = document.createElement("div");
         name.className = "map-name";
         name.textContent = m.name;
+
 
 
         const detail = document.createElement("div");
@@ -200,8 +216,10 @@
         }
 
 
+
         text.appendChild(name);
         text.appendChild(detail);
+
 
 
         if (m.online && hatSpieler) {
@@ -209,8 +227,10 @@
         }
 
 
+
         const knoepfe = document.createElement("div");
         knoepfe.className = "map-knoepfe";
+
 
 
         const startKnopf = document.createElement("button");
@@ -223,6 +243,7 @@
         });
 
 
+
         const beitretenKnopf = document.createElement("a");
         beitretenKnopf.className = "knopf beitreten" + (m.online ? "" : " gesperrt");
         beitretenKnopf.textContent = "🎮 Beitreten";
@@ -230,8 +251,10 @@
         beitretenKnopf.title = "Startet ARK und verbindet direkt mit dem Server";
 
 
+
         knoepfe.appendChild(startKnopf);
         knoepfe.appendChild(beitretenKnopf);
+
 
 
         zeile.appendChild(punkt);
@@ -241,11 +264,14 @@
       });
 
 
+
       liste.replaceChildren(fragment);
+
 
 
       document.getElementById("status-summe").textContent =
         onlineAnzahl + " von " + daten.maps.length + " Maps online";
+
 
 
       const zeit = new Date(daten.aktualisiert * 1000).toLocaleTimeString("de-DE", {
@@ -258,6 +284,7 @@
         "Start kopiert den Server-Startbefehl · Beitreten startet ARK";
 
 
+
       const alter = Math.floor(Date.now() / 1000) - daten.aktualisiert;
       document.getElementById("status-warnung").textContent =
         alter > VERALTET_NACH_SEKUNDEN
@@ -265,14 +292,17 @@
           : "";
 
 
+
       window.scrollTo(scrollX, scrollY);
     }
+
 
 
     function zeigeFehler() {
       document.getElementById("status-summe").textContent = "Status nicht verfügbar";
       document.getElementById("status-info").textContent = "";
     }
+
 
 
     function laden() {
@@ -286,6 +316,7 @@
     }
 
 
+
     function ladeDiscord() {
       fetch("https://discord.com/api/v10/invites/" + DISCORD_CODE + "?with_counts=true")
         .then(function (antwort) {
@@ -297,12 +328,14 @@
             document.getElementById("discord-name").textContent = daten.guild.name;
           }
 
+
           if (daten.guild && daten.guild.id && daten.guild.icon) {
             const bild = document.createElement("img");
             bild.alt = "";
             bild.src = "https://cdn.discordapp.com/icons/" + daten.guild.id + "/" + daten.guild.icon + ".png?size=128";
             document.getElementById("discord-icon").replaceChildren(bild);
           }
+
 
           if (typeof daten.approximate_presence_count === "number" &&
               typeof daten.approximate_member_count === "number") {
@@ -319,15 +352,22 @@
     }
 
 
+
     document.getElementById("discord-knopf").href = "https://discord.gg/" + DISCORD_CODE;
+
 
 
     laden();
     setInterval(laden, AKTUALISIERUNG_MS);
 
+
     ladeDiscord();
     setInterval(ladeDiscord, DISCORD_AKTUALISIERUNG_MS);
   </script>
+
+//zeigt die Fußzeile über footer.js an
+    <script src="/footer.js"></script>
+
 
 
 </body>

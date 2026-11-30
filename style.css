@@ -12,16 +12,19 @@
   --discord-box: #2b2d31;
 }
 
+
 /* Scrollbalken immer anzeigen, damit der Banner auf jeder Seite gleich groß ist */
 html {
   overflow-y: scroll;
 }
+
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 
 body {
   display: flex;
@@ -35,17 +38,27 @@ body {
   min-height: 100vh;
 }
 
+
 /* Banner und Reiter */
 .banner-wrapper {
   position: relative;
   width: 100%;
 }
 
+
 .banner {
   width: 100%;
   height: auto;
   display: block;
 }
+
+
+.banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 
 .navigation {
   position: absolute;
@@ -54,6 +67,7 @@ body {
   display: flex;
   gap: 12px;
 }
+
 
 .navigation a {
   color: #ffffff;
@@ -68,15 +82,18 @@ body {
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+
 .navigation a:hover {
   background-color: var(--reiter-blau-hover);
   transform: translateY(-2px);
 }
 
+
 .navigation a.aktiv {
   background-color: var(--reiter-blau-hover);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.4);
 }
+
 
 /* Seiteninhalt: volle Fensterbreite, damit der Status rechts am Fenster sitzt */
 .page {
@@ -84,15 +101,18 @@ body {
   padding: 50px 40px 60px 120px;
 }
 
+
 .main {
   display: flex;
   gap: 40px;
   align-items: flex-start;
 }
 
+
 .welcome {
   flex: 1;
 }
+
 
 .welcome h1,
 .seiten-inhalt h1 {
@@ -100,17 +120,20 @@ body {
   margin-bottom: 20px;
 }
 
+
 .welcome p,
 .seiten-inhalt p {
   font-size: 20px;
   line-height: 1.7;
 }
 
+
 /* Abstand zwischen zwei Absätzen direkt hintereinander */
 .welcome p + p,
 .seiten-inhalt p + p {
   margin-top: 40px;
 }
+
 
 /* Discord-Box: dunkle Karte mit Icon, Name, Zahlen und Button */
 .discord-karte {
@@ -127,6 +150,7 @@ body {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
 }
 
+
 .discord-icon {
   display: flex;
   align-items: center;
@@ -141,6 +165,7 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
+
 .discord-icon img {
   width: 100%;
   height: 100%;
@@ -148,12 +173,14 @@ body {
   display: block;
 }
 
+
 .discord-name {
   font-size: 24px;
   font-weight: bold;
   text-align: center;
   color: #ffffff;
 }
+
 
 .discord-zahlen {
   display: flex;
@@ -165,9 +192,11 @@ body {
   color: #dbdee1;
 }
 
+
 .discord-zahlen[hidden] {
   display: none;
 }
+
 
 .discord-punkt {
   width: 10px;
@@ -175,14 +204,17 @@ body {
   border-radius: 50%;
 }
 
+
 .discord-punkt.online {
   background-color: #23a55a;
 }
+
 
 .discord-punkt.mitglieder {
   margin-left: 8px;
   background-color: #b5bac1;
 }
+
 
 .discord-knopf {
   display: block;
@@ -199,9 +231,11 @@ body {
   transition: background-color 0.2s ease;
 }
 
+
 .discord-knopf:hover {
   background-color: var(--discord-hover);
 }
+
 
 /* Server-Status-Karte: feste Breite, sitzt rechts am Fensterrand */
 .status-box {
@@ -212,9 +246,11 @@ body {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
 }
 
+
 .status-kopf {
   padding: 25px;
 }
+
 
 .status-kopf h2 {
   font-size: 30px;
@@ -222,11 +258,13 @@ body {
   margin-bottom: 22px;
 }
 
+
 .status-summe {
   font-size: 20px;
   font-weight: bold;
   margin-bottom: 14px;
 }
+
 
 .status-info {
   font-size: 15px;
@@ -234,15 +272,18 @@ body {
   color: #dddddd;
 }
 
+
 .status-warnung {
   margin-top: 10px;
   font-size: 14px;
   color: #ffb74d;
 }
 
+
 .map-liste {
   border-top: 1px solid #333333;
 }
+
 
 .map-zeile {
   display: flex;
@@ -253,6 +294,7 @@ body {
   background-color: #232323;
 }
 
+
 .map-punkt {
   width: 18px;
   height: 18px;
@@ -261,19 +303,23 @@ body {
   background-color: var(--rot);
 }
 
+
 .map-zeile.online .map-punkt {
   background-color: var(--gruen);
 }
+
 
 .map-text {
   flex: 1;
   min-width: 0;
 }
 
+
 .map-name {
   font-size: 19px;
   font-weight: bold;
 }
+
 
 .map-detail {
   font-size: 15px;
@@ -281,10 +327,12 @@ body {
   margin-top: 2px;
 }
 
+
 .map-zeile.offline .map-name,
 .map-zeile.offline .map-detail {
   color: #888888;
 }
+
 
 /* Spieler-Balken aus einzelnen Segmenten */
 .balken {
@@ -294,6 +342,7 @@ body {
   margin-top: 8px;
 }
 
+
 .segment {
   flex: 1;
   min-width: 0;
@@ -301,17 +350,21 @@ body {
   border-radius: 2px;
 }
 
+
 .segment.an {
   background-color: var(--gruen);
 }
+
 
 .balken.voll .segment.an {
   background-color: var(--orange);
 }
 
+
 .balken.sehr-voll .segment.an {
   background-color: var(--rot);
 }
+
 
 /* Buttons rechts, untereinander */
 .map-knoepfe {
@@ -321,6 +374,7 @@ body {
   flex-shrink: 0;
   width: 130px;
 }
+
 
 .knopf {
   display: block;
@@ -339,17 +393,21 @@ body {
   transition: background-color 0.2s ease;
 }
 
+
 .knopf:hover {
   background-color: #3d88f5;
 }
+
 
 .knopf.beitreten {
   background-color: #2e7d32;
 }
 
+
 .knopf.beitreten:hover {
   background-color: #3fa244;
 }
+
 
 .knopf.gesperrt {
   background-color: #444444;
@@ -358,7 +416,8 @@ body {
   cursor: default;
 }
 
-/* Fußzeile Wir immer am unteren Fensterrand angezeigt */
+
+/* Fußzeile immer am unteren Fensterrand angezeigt */
 .seiten-fusszeile {
   position: sticky;
   bottom: 0;
@@ -374,6 +433,7 @@ body {
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
 }
 
+
 .seiten-fusszeile a {
   display: inline-block;
   margin-left: 6px;
@@ -387,9 +447,11 @@ body {
   transition: background-color 0.2s ease;
 }
 
+
 .seiten-fusszeile a:hover {
   background-color: var(--reiter-blau-hover);
 }
+
 
 /* Tablet */
 @media (max-width: 900px) {
@@ -397,11 +459,13 @@ body {
     flex-direction: column;
   }
 
+
   .status-box {
     flex: none;
     width: 100%;
   }
 }
+
 
 /* Handy */
 @media (max-width: 700px) {
@@ -413,28 +477,34 @@ body {
     background-color: rgba(20, 110, 220, 1);
   }
 
+
   .navigation a {
     font-size: 16px;
   }
 
+
   .page {
     padding: 30px 15px 40px 15px;
   }
+
 
   .welcome h1,
   .seiten-inhalt h1 {
     font-size: 30px;
   }
 
+
   .welcome p,
   .seiten-inhalt p {
     font-size: 17px;
   }
 
+
   .welcome p + p,
   .seiten-inhalt p + p {
     margin-top: 20px;
   }
+
 
   .discord-karte {
     max-width: 100%;
@@ -442,23 +512,28 @@ body {
     padding: 24px 20px 20px 20px;
   }
 
+
   .map-zeile {
     gap: 10px;
     padding: 12px;
   }
 
+
   .map-knoepfe {
     width: 110px;
   }
+
 
   .knopf {
     font-size: 13px;
     padding: 7px 6px;
   }
 
+
   .balken {
     gap: 2px;
   }
+
 
   .seiten-fusszeile {
     padding: 12px 15px;
