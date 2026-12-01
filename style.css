@@ -46,6 +46,11 @@ body {
 }
 
 
+.banner-wrapper picture {
+  display: block;
+}
+
+
 .banner {
   width: 100%;
   height: auto;
@@ -469,6 +474,14 @@ body {
 
 /* Handy */
 @media (max-width: 700px) {
+  /* Handy-Banner (Ark-Banner-MG.webp) in voller Breite, ohne Zuschnitt */
+  .banner {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+
   .navigation {
     position: static;
     justify-content: center;
