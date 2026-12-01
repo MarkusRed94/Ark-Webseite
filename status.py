@@ -12,7 +12,7 @@ IP = "37.120.167.38"
 MAX_SPIELER_STANDARD = 70
 ABFRAGE_VERSUCHE = 2
 PORT_VON = 27015
-PORT_BIS = 27035
+PORT_BIS = 27029
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
 
 
