@@ -11,16 +11,16 @@
 
 
   <div class="banner-wrapper">
-     <picture>
-       <source media="(max-width: 700px)" srcset="/Ark-Banner-MG.webp">
-       <img src="/Ark_Banner.webp" alt="ArkoPI Banner" class="banner">
-      </picture>
+    <picture>
+      <source media="(max-width: 700px)" srcset="/Ark-Banner-MG.webp">
+      <img src="/Ark_Banner.webp" alt="ArkoPI Banner" class="banner">
+    </picture>
 
-      <nav class="navigation">
-        <a href="/" class="aktiv">Server</a>
-        <a href="/events/">Events</a>
-        <a href="/support/">Support</a>
-      </nav>
+    <nav class="navigation">
+      <a href="/" class="aktiv">Server</a>
+      <a href="/events/">Events</a>
+      <a href="/support/">Support</a>
+    </nav>
   </div>
 
 
@@ -234,27 +234,25 @@
 
 
 
-        const startKnopf = document.createElement("button");
-        startKnopf.type = "button";
-        startKnopf.className = "knopf";
-        startKnopf.textContent = "📋 Start";
-        startKnopf.title = "Kopiert: " + m.startbefehl;
-        startKnopf.addEventListener("click", function () {
-          kopieren(m.startbefehl, startKnopf);
-        });
-
-
-
-        const beitretenKnopf = document.createElement("a");
-        beitretenKnopf.className = "knopf beitreten" + (m.online ? "" : " gesperrt");
-        beitretenKnopf.textContent = "🎮 Beitreten";
-        beitretenKnopf.href = "steam://run/" + ARK_APP_ID + "//+connect " + daten.ip + ":" + m.port;
-        beitretenKnopf.title = "Startet ARK und verbindet direkt mit dem Server";
-
-
-
-        knoepfe.appendChild(startKnopf);
-        knoepfe.appendChild(beitretenKnopf);
+        // Online: nur "Beitreten" / Offline: nur "Start"
+        if (m.online) {
+          const beitretenKnopf = document.createElement("a");
+          beitretenKnopf.className = "knopf beitreten";
+          beitretenKnopf.textContent = "🎮 Beitreten";
+          beitretenKnopf.href = "steam://run/" + ARK_APP_ID + "//+connect " + daten.ip + ":" + m.port;
+          beitretenKnopf.title = "Startet ARK und verbindet direkt mit dem Server";
+          knoepfe.appendChild(beitretenKnopf);
+        } else {
+          const startKnopf = document.createElement("button");
+          startKnopf.type = "button";
+          startKnopf.className = "knopf";
+          startKnopf.textContent = "📋 Start";
+          startKnopf.title = "Kopiert: " + m.startbefehl;
+          startKnopf.addEventListener("click", function () {
+            kopieren(m.startbefehl, startKnopf);
+          });
+          knoepfe.appendChild(startKnopf);
+        }
 
 
 
@@ -282,7 +280,7 @@
       const spielerText = spielerBekannt ? spielerGesamt + " Spieler gesamt · " : "";
       document.getElementById("status-info").innerHTML =
         "👥 " + spielerText + "🕐 " + zeit + " Uhr<br>" +
-        "Start kopiert den Server-Startbefehl · Beitreten startet ARK";
+        "Online: Beitreten startet ARK · Offline: Start kopiert den Server-Startbefehl";
 
 
 
@@ -366,8 +364,7 @@
     setInterval(ladeDiscord, DISCORD_AKTUALISIERUNG_MS);
   </script>
 
-    
-    <script src="/footer.js"></script>
+  <script src="/footer.js"></script>
 
 
 
