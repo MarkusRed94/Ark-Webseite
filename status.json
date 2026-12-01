@@ -1,6 +1,6 @@
 {
   "ip": "37.120.167.38",
-  "aktualisiert": 1796118345,
+  "aktualisiert": 1796118730,
   "maps": [
     {
       "name": "The Island",
@@ -8,7 +8,7 @@
       "online": true,
       "spieler": 0,
       "max": 70,
-      "startbefehl": "!request-ark The Island"
+      "startbefehl": "!request-ark theisland"
     },
     {
       "name": "Scorched Earth",
@@ -16,7 +16,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark ScorchedEarth"
+      "startbefehl": "!request-ark scorchedearth"
     },
     {
       "name": "The Center",
@@ -24,7 +24,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark The Center"
+      "startbefehl": "!request-ark thecenter"
     },
     {
       "name": "Ragnarok",
@@ -32,7 +32,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Ragnarok"
+      "startbefehl": "!request-ark ragnarok"
     },
     {
       "name": "Extinction",
@@ -40,7 +40,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Extinction"
+      "startbefehl": "!request-ark extinction"
     },
     {
       "name": "Valguero",
@@ -48,7 +48,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Valguero"
+      "startbefehl": "!request-ark valguero"
     },
     {
       "name": "Genesis: Part 1",
@@ -64,7 +64,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Crystal Isles"
+      "startbefehl": "!request-ark crystalisles"
     },
     {
       "name": "Genesis: Part 2",
@@ -80,7 +80,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Lost Island"
+      "startbefehl": "!request-ark lostisland"
     },
     {
       "name": "Fjordur",
@@ -88,7 +88,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Fjordur"
+      "startbefehl": "!request-ark fjordur"
     },
     {
       "name": "Aberration",
@@ -96,7 +96,7 @@
       "online": false,
       "spieler": null,
       "max": 70,
-      "startbefehl": "!request-ark Aberration"
+      "startbefehl": "!request-ark aberration"
     }
   ]
 }

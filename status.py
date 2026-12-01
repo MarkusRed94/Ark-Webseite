@@ -21,18 +21,18 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.json")
 # Befehl wird zu: !request-ark <Name im Start-Befehl>
 # Die Zuordnung erfolgt ueber den Kartennamen, nicht ueber den Port.
 MAPS = [
-    ("The Island", 27015, "The Island", "TheIsland"),
-    ("Scorched Earth", 27016, "ScorchedEarth", "ScorchedEarth"),
-    ("The Center", 27017, "The Center", "TheCenter"),
-    ("Ragnarok", 27018, "Ragnarok", "Ragnarok"),
-    ("Extinction", 27019, "Extinction", "Extinction"),
-    ("Valguero", 27020, "Valguero", "Valguero"),
+    ("The Island", 27015, "theisland", "TheIsland"),
+    ("Scorched Earth", 27016, "scorchedearth", "ScorchedEarth"),
+    ("The Center", 27017, "thecenter", "TheCenter"),
+    ("Ragnarok", 27018, "ragnarok", "Ragnarok"),
+    ("Extinction", 27019, "extinction", "Extinction"),
+    ("Valguero", 27020, "valguero", "Valguero"),
     ("Genesis: Part 1", 27021, "Gen1", "Genesis"),
-    ("Crystal Isles", 27022, "Crystal Isles", "CrystalIsles"),
+    ("Crystal Isles", 27022, "crystalisles", "CrystalIsles"),
     ("Genesis: Part 2", 27023, "Gen2", "Gen2"),
-    ("Lost Island", 27024, "Lost Island", "LostIsland"),
-    ("Fjordur", 27025, "Fjordur", "Fjordur"),
-    ("Aberration", 27026, "Aberration", "Aberration"),
+    ("Lost Island", 27024, "lostisland", "LostIsland"),
+    ("Fjordur", 27025, "fjordur", "Fjordur"),
+    ("Aberration", 27026, "aberration", "Aberration"),
 ]
 
 
