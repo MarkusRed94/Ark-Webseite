@@ -134,6 +134,18 @@ body {
 
 
 
+/* Textkasten auf der Startseite: nur so breit wie der Text, gleiche Farbe wie die Serverstatus-Karte */
+.welcome-text {
+  width: fit-content;
+  max-width: 100%;
+  padding: 30px 35px 35px 35px;
+  background-color: var(--karte-dunkel);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+
 .welcome h1,
 .seiten-inhalt h1 {
   font-size: 42px;
@@ -331,7 +343,7 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 100px;
+  min-height: 120px;
   padding: 24px 20px;
   border-bottom: 1px solid #2c2c2c;
   background-color: #232323;
@@ -544,12 +556,13 @@ body {
 
 
 
+  /* Reiter unter dem Banner: kein blauer Hintergrund, Seitenhintergrund scheint durch */
   .navigation {
     position: static;
     justify-content: center;
     flex-wrap: wrap;
     padding: 12px 10px;
-    background-color: rgba(20, 110, 220, 1);
+    background-color: transparent;
   }
 
 
@@ -562,6 +575,12 @@ body {
 
   .page {
     padding: 30px 15px 40px 15px;
+  }
+
+
+
+  .welcome-text {
+    padding: 22px 20px 26px 20px;
   }
 
 
